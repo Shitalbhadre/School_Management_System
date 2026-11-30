@@ -32,7 +32,7 @@ import Homework from './pages/dashboards/teacher/Homework';
 import Marks from './pages/dashboards/teacher/Marks';
 import Complaints from './pages/dashboards/teacher/Complaints';
 import Notices from './pages/dashboards/teacher/Notices';
-import StudentProfile from './pages/dashboards/teacher/StudentProfile';
+import StudentProfile from './pages/dashboards/teacher/Studentprofile';
 
 //Parent Pages
 import ParentMarks from './pages/dashboards/parent/Marks';
