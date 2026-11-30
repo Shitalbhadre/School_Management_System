@@ -125,6 +125,5 @@ const studentSchema = new mongoose.Schema({
 });
 
 studentSchema.index({ schoolId: 1, class: 1 });
-studentSchema.index({ rollNumber: 1 });
 
 module.exports = mongoose.model('Student', studentSchema);

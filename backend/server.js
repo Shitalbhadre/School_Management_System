@@ -1,8 +1,3 @@
-// server.js - Updated with all routes
-// Add this at the VERY TOP of server.js, before any other requires
-const dns = require('dns');
-dns.setServers(['8.8.8.8', '8.8.4.4']); // Google's public DNS
-
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
@@ -82,17 +77,26 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 5000;
 
-// Connect DB THEN start server
-connectDB();
+const startServer = async () => {
+  try {
+    await connectDB();
 
-const server = app.listen(PORT, () => {
-  console.log(
-    `🚀 Server running in ${process.env.NODE_ENV} mode on port ${PORT}`
-  );
-});
+    const server = app.listen(PORT, () => {
+      console.log(
+        `🚀 Server running in ${process.env.NODE_ENV} mode on port ${PORT}`
+      );
+    });
 
-// Handle unhandled promise rejections
-process.on("unhandledRejection", (err) => {
-  console.error(`❌ Unhandled Rejection: ${err.message}`);
-  server.close(() => process.exit(1));
-});
+    // Handle unhandled promise rejections
+    process.on("unhandledRejection", (err) => {
+      console.error(`❌ Unhandled Rejection: ${err.message}`);
+      server.close(() => process.exit(1));
+    });
+
+  } catch (error) {
+    console.error("❌ Failed to start server:", error.message);
+    process.exit(1);
+  }
+};
+
+startServer();
